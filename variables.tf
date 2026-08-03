@@ -6,3 +6,5 @@ variable my_ip_address {}
 variable "instance_type" {}
 variable "cidr_block" {}
 variable public_key_location {}
+variable private_key_location {}
+variable image_name {}
