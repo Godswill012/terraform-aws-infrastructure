@@ -9,3 +9,4 @@
 *.tfvars
 *.tfvars.json
 .terraform.lock.hcl
+eks/kubeconfig_myapp-eks-cluster

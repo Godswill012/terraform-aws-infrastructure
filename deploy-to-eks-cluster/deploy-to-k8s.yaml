@@ -1,0 +1,42 @@
+---
+- name: Deploy application to EKS cluster
+  hosts: localhost
+  connection: local
+
+  tasks:
+
+    # Initial approach:
+    # Kubeconfig path was declared directly in each Kubernetes task.
+    #
+    # - name: Create a k8s namespace
+    #   kubernetes.core.k8s:
+    #     name: my-app
+    #     api_version: v1
+    #     kind: Namespace
+    #     state: present
+    #     kubeconfig: /mnt/c/Users/josep/OneDrive/Desktop/Tech-world-terraform-module/eks/kubeconfig_myapp-eks-cluster
+    #
+    # - name: Deploy nginx app
+    #   kubernetes.core.k8s:
+    #     src: /mnt/c/Users/josep/OneDrive/Desktop/Tech-world-terraform-module/nginx-deployment.yaml
+    #     state: present
+    #     kubeconfig: /mnt/c/Users/josep/OneDrive/Desktop/Tech-world-terraform-module/eks/kubeconfig_myapp-eks-cluster
+    #     namespace: my-app
+
+    # Refactored approach:
+    # Kubeconfig is supplied once at runtime with:
+    #
+    # export K8S_AUTH_KUBECONFIG=/mnt/c/Users/josep/OneDrive/Desktop/Tech-world-terraform-module/eks/kubeconfig_myapp-eks-cluster
+
+    - name: Create Kubernetes namespace
+      kubernetes.core.k8s:
+        name: my-app
+        api_version: v1
+        kind: Namespace
+        state: present
+
+    - name: Deploy NGINX application
+      kubernetes.core.k8s:
+        src: "{{ playbook_dir }}/nginx-deployment.yaml"
+        state: present
+        namespace: my-app
