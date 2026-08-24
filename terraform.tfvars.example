@@ -1,0 +1,11 @@
+# This File is An Example Terraform variable configuration.
+# Copy this file to terraform.tfvars and replace the placeholder
+# values with values appropriate for your environment.
+
+vpc_cidr_block      = "<VPC_CIDR_BLOCK>"
+subnet_cidr_block   = "<SUBNET_CIDR_BLOCK>"
+avail_zone          = "<AVAILABILITY_ZONE>"
+env_prefix          = "<ENVIRONMENT_PREFIX>"
+instance_type       = "<EC2_INSTANCE_TYPE>"
+cidr_block          = "<ALLOWED_CIDR_BLOCK>"
+public_key_location = "<PATH_TO_PUBLIC_KEY>"

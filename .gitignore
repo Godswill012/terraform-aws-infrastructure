@@ -8,5 +8,4 @@
 # tf variable file, may include sensitive data, so don't commit it
 *.tfvars
 *.tfvars.json
-.terraform.lock.hcl
 eks/kubeconfig_myapp-eks-cluster
